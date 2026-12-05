@@ -1,0 +1,23 @@
+SurePay Invoice — FINAL Aevum testnet addresses (generated 24 Nov 2026, Phase 2)
+================================================================================
+These are the addresses for the real-testnet deployment (Phase 3). Private keys
+live OUTSIDE this repo in ~/.aevum/*.key (mode 600) — never commit them.
+
+  deployer  0x014B57ceafb7117E9F0a3d63aC5dF4732BD8A2fe   ~/.aevum/deployer.key
+  merchant  0xeD1Afc53CecA2651c77e2B1A7d3fd7986444bd8f   ~/.aevum/merchant.key
+  payer     0x2Dc7B134b99B8eBcD670225Ebe40638CDf06f3Bd   ~/.aevum/payer.key
+
+Roles:
+  deployer  Deploys Checkout + PayeeBook + InvoiceGate; also acts as the
+            gasless relayer (submits payWithAuthorization + finalize).
+  merchant  Checkout's merchant (receives all payments); signs EIP-712
+            invoice quotes; registers its name in PayeeBook.
+  payer     The agent payer wallet: holds tUSD8, signs EIP-3009
+            authorizations (needs no tQDAY of its own — gasless flow).
+
+FUNDING (user step, Phase 3): the Discord faucet pays ONCE per Discord
+account AND once per address (1 tQDAY + 5 tUSD8). Claim it for the DEPLOYER
+address above — from there we redistribute on-chain: tUSD8 -> payer (demo
+invoice budget), tQDAY stays with deployer for deploy + relayer gas.
+Do NOT generate replacement addresses: a second claim for a different
+address will be refused by the faucet.
