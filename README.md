@@ -5,6 +5,31 @@
 > Everything runs on **Aevum testnet (chain 44005)** with test tokens only.
 > Full design notes and the complete live-demo record: [`PROJECT.md`](PROJECT.md).
 
+![SurePay Invoice](docs/hero.png)
+
+**▶ Demo video (2 min):** https://www.youtube.com/watch?v=DXGY4CGDHFI
+
+## For judges — verify it yourself in 2 minutes
+
+No keys, no funds, read-only. This re-checks the live settled invoice on
+Aevum testnet (merchant signature, payee, exact amount, expiry) and prints
+explorer links:
+
+```bash
+cd examples && pnpm install
+RPC_URL=https://rpc-test.qday.info \
+CHECKOUT_ADDRESS=0x98bDA19db4690233e7C0c62537d184645cC87447 \
+INVOICE_GATE_ADDRESS=0x5eFe2Df08dA4689b452Ad275deb96b16e91b76B0 \
+INVOICE_ID=0x03563581acebf2ed01f1f211ddf271aeefeb69f10ea79779b6dea11897bfc90a \
+pnpm run verify-invoice
+```
+
+**Proof, not promises:** invoice #1 (2.5 tUSD8 to "Acme Store") is
+registered, paid gasless, and `SETTLED` on-chain; a second invoice above the
+payer's spend cap was **refused before signing**. 26 contract tests pass
+(`forge test` in `contracts/`). Full tx record below and in
+[`PROJECT.md`](PROJECT.md#status).
+
 ## The problem
 
 The starter kit's `Checkout` is deliberately price-blind: it records *that* an
