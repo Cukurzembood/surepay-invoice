@@ -7,7 +7,7 @@
 
 ![SurePay Invoice](docs/hero.png)
 
-**▶ Demo video (2 min):** https://www.youtube.com/watch?v=DXGY4CGDHFI
+**▶ Demo video (2 min):** https://www.youtube.com/watch?v=fptI9gZbBHE
 
 ## For judges — verify it yourself in 2 minutes
 
